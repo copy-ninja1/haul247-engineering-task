@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "@heroui/react/styles";
+
+:root {
+  --surface: oklch(0.99 0.002 260);
+  --surface-elevated: oklch(1 0 0);
+  --foreground: oklch(0.22 0.02 260);
+  --muted: oklch(0.55 0.02 260);
+  --border: oklch(0.9 0.01 260);
+  --accent: oklch(0.55 0.18 250);
+  --accent-foreground: oklch(0.99 0 0);
+  --accent-glow: oklch(0.55 0.18 250 / 0.12);
+  --success: oklch(0.62 0.17 145);
+  --warning: oklch(0.75 0.15 85);
+  --danger: oklch(0.58 0.2 25);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-sm: 0 1px 2px oklch(0.22 0.02 260 / 0.04);
+  --shadow-md: 0 4px 16px oklch(0.22 0.02 260 / 0.06);
+  --shadow-lg: 0 12px 40px oklch(0.22 0.02 260 / 0.08);
+}
+
+.dark {
+  --surface: oklch(0.16 0.02 260);
+  --surface-elevated: oklch(0.2 0.02 260);
+  --foreground: oklch(0.95 0.01 260);
+  --muted: oklch(0.65 0.02 260);
+  --border: oklch(0.28 0.02 260);
+  --accent: oklch(0.65 0.18 250);
+  --accent-foreground: oklch(0.12 0.02 260);
+  --accent-glow: oklch(0.65 0.18 250 / 0.18);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2);
+  --shadow-md: 0 4px 16px oklch(0 0 0 / 0.25);
+  --shadow-lg: 0 12px 40px oklch(0 0 0 / 0.35);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --spacing-page: 1.5rem;
+}
+
+body {
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--foreground);
+}
+
+.pressable {
+  transition: transform 140ms var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.interactive-link {
+  transition: color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.interactive-link:hover {
+  color: var(--accent);
+}
+
+/* Auth ambient background */
+.auth-mesh {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, var(--accent-glow), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, oklch(0.62 0.17 145 / 0.08), transparent 45%),
+    var(--surface);
+}
+
+.auth-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  opacity: 0.35;
+}
+
+/* Card entrance without JS */
+.enter-fade {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: stagger-in 280ms var(--ease-out) forwards;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 50ms;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 100ms;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 150ms;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 200ms;
+}
+.stagger-children > *:nth-child(6) {
+  animation-delay: 250ms;
+}
+
+@keyframes stagger-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active {
+    transform: none;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
+
+  .enter-fade {
+    transition: opacity 120ms ease;
+  }
+
+  .enter-fade {
+    @starting-style {
+      transform: none;
+    }
+  }
+
+  .stagger-children > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mapboxgl-map {
+  border-radius: 0.75rem;
+}
